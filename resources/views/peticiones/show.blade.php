@@ -8,12 +8,11 @@
             <div class="col-lg-8">
                 <div class="card border-0 text-white">
                     @if ($peticion->files->count() > 1)
-                        {{-- Varias imágenes: carrusel de Bootstrap --}}
                         <div id="fotosPeticion" class="carousel slide">
                             <div class="carousel-inner">
                                 @foreach ($peticion->files as $file)
                                     <div class="carousel-item @if ($loop->first) active @endif">
-                                        <img src="{{ asset($file->file_path) }}" class="card-img foto-peticion d-block w-100" alt="{{ $peticion->titulo }}">
+                                        <img src="{{ asset('storage/' . $file->file_path) }}" class="card-img foto-peticion d-block w-100" alt="{{ $peticion->titulo }}">
                                     </div>
                                 @endforeach
                             </div>
@@ -27,7 +26,7 @@
                             </button>
                         </div>
                     @elseif ($peticion->files->count() == 1)
-                        <img src="{{ asset($peticion->files->first()->file_path) }}"
+                        <img src="{{ asset('storage/' . $peticion->files->first()->file_path) }}"
                             class="card-img foto-peticion" alt="{{ $peticion->titulo }}">
                     @else
                         <img src="{{ asset('img/detalle-01.webp') }}"
@@ -35,6 +34,11 @@
                     @endif
                     <div class="card-img-overlay d-flex flex-column justify-content-end p-4 degradado">
                         <span class="barra-roja d-block mb-3"></span>
+                        @if ($peticion->estado == 'aceptada')
+                            <span class="badge text-bg-success align-self-start mb-2"><i class="bi bi-check-circle"></i> Aceptada</span>
+                        @else
+                            <span class="badge text-bg-warning align-self-start mb-2"><i class="bi bi-hourglass-split"></i> Pendiente</span>
+                        @endif
                         <h1 class="fw-bold mb-0">{{ $peticion->titulo }}</h1>
                         <p class="mb-0 mt-2">Para: {{ $peticion->destinatario }}</p>
                     </div>
@@ -42,7 +46,6 @@
                 <a href="#firmar" class="btn btn-warning btn-lg w-100 my-3 d-lg-none"><i class="bi bi-vector-pen"></i>
                     Firma la petición</a>
 
-                {{-- Solo el creador de la petición ve estos botones --}}
                 @if (Auth::check() && Auth::id() == $peticion->user_id)
                     <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
                         <span class="small text-body-secondary me-auto"><i class="bi bi-person-check"></i> Esta petición es tuya</span>
@@ -624,6 +627,6 @@
                 </div>
             </div>
         </div>
-    
+
     </div>
 @endsection

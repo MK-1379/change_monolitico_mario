@@ -50,7 +50,6 @@
             </div>
         </section>
 
-        {{-- Los temas salen de la tabla categorias. Solo se muestran en el listado general y por categoría --}}
         @isset($categorias)
             <section class="mb-5" id="temas">
                 <h2 class="h4 fw-bold mb-3">Temas</h2>
@@ -79,11 +78,15 @@
                 @foreach ($peticiones as $peticion)
                     <div class="col">
                         <div class="card h-100 shadow-sm peticion-card">
-                            {{-- Si la petición tiene imagen subida se usa; si no, una de las de public/img --}}
                             @if ($peticion->files->isNotEmpty())
-                                <img src="{{ asset($peticion->files->first()->file_path) }}" class="card-img-top" alt="">
+                                <img src="{{ asset('storage/' . $peticion->files->first()->file_path) }}" class="card-img-top" alt="">
                             @else
                                 <img src="{{ asset('img/listado-' . str_pad($loop->index % 11 + 1, 2, '0', STR_PAD_LEFT) . '.webp') }}" class="card-img-top" alt="">
+                            @endif
+                            @if ($peticion->estado == 'aceptada')
+                                <span class="badge text-bg-success position-absolute top-0 start-0 m-2"><i class="bi bi-check-circle"></i> Aceptada</span>
+                            @else
+                                <span class="badge text-bg-warning position-absolute top-0 start-0 m-2"><i class="bi bi-hourglass-split"></i> Pendiente</span>
                             @endif
                             <a href="{{ route('peticiones.show', $peticion->id) }}" class="btn bg-secondary rounded-circle position-absolute top-0 end-0 m-2" aria-label="Ver petición"><i class="bi bi-arrow-right text-black"></i></a>
                             <div class="card-body d-flex flex-column">
@@ -104,6 +107,6 @@
                 {{ $peticiones->links() }}
             </div>
         </section>
-    
+
     </div>
 @endsection

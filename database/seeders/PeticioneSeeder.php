@@ -7,7 +7,7 @@ use App\Models\File;
 use App\Models\Peticione;
 use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\File as Archivos;
+use Illuminate\Support\Facades\Storage;
 
 class PeticioneSeeder extends Seeder
 {
@@ -103,7 +103,7 @@ class PeticioneSeeder extends Seeder
             ],
         ];
 
-        Archivos::ensureDirectoryExists(public_path('peticiones'));
+
 
         foreach ($peticiones as $indice => $datos) {
             if (Peticione::where('titulo', $datos['titulo'])->exists()) {
@@ -125,7 +125,7 @@ class PeticioneSeeder extends Seeder
 
             foreach ($datos['imagenes'] as $num => $imagen) {
                 $nombre = 'seed_' . $peticion->id . '_' . $num . '_' . $imagen;
-                Archivos::copy(public_path('img/' . $imagen), public_path('peticiones/' . $nombre));
+                Storage::disk('public')->put('peticiones/' . $nombre, file_get_contents(public_path('img/' . $imagen)));
 
                 $file = new File();
                 $file->name = $nombre;

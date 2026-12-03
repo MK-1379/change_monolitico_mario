@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class PeticioneController extends Controller implements HasMiddleware
 {
@@ -131,10 +132,10 @@ class PeticioneController extends Controller implements HasMiddleware
             $peticion->categoria()->associate($categoria);
             $peticion->user()->associate(Auth::user());
             $peticion->firmantes = 0;
-            $peticion->estado = 'pendiente';
+            $peticion->estado = 'aceptada';
 
             if ($peticion->save() && $this->fileUpload($request, $peticion->id)) {
-                return redirect()->route('peticiones.mine')->with('success', 'Petición creada. Aparecerá en el listado público cuando sea aceptada.');
+                return redirect()->route('peticiones.mine')->with('success', 'Petición creada.');
             }
 
             return back()->withError('Error creando la petición.')->withInput();
@@ -153,12 +154,12 @@ class PeticioneController extends Controller implements HasMiddleware
 
         foreach ($files as $indice => $file) {
             $filename = time() . '_' . $indice . '_' . $file->getClientOriginalName();
-            $file->move(public_path('peticiones'), $filename);
+            $ruta = Storage::disk('public')->putFileAs('peticiones', $file, $filename);
 
             $fileModel = new File();
             $fileModel->peticione_id = $peticione_id;
             $fileModel->name = $filename;
-            $fileModel->file_path = 'peticiones/' . $filename;
+            $fileModel->file_path = $ruta;
 
             if (!$fileModel->save()) {
                 return false;
@@ -264,10 +265,7 @@ class PeticioneController extends Controller implements HasMiddleware
 
     private function borrarArchivo(File $file)
     {
-        $ruta = public_path($file->file_path);
-        if (file_exists($ruta)) {
-            unlink($ruta);
-        }
+        Storage::disk('public')->delete($file->file_path);
         $file->delete();
     }
 }

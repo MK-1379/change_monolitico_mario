@@ -44,7 +44,7 @@
                                 <div class="d-flex flex-wrap gap-3 mb-4">
                                     @foreach ($peticion->files as $file)
                                         <label class="text-center" for="eliminar{{ $file->id }}">
-                                            <img src="{{ asset($file->file_path) }}" class="rounded-3 d-block mb-1" style="height: 110px; width: 150px; object-fit: cover" alt="">
+                                            <img src="{{ asset('storage/' . $file->file_path) }}" class="rounded-3 d-block mb-1" style="height: 110px; width: 150px; object-fit: cover" alt="">
                                             <input type="checkbox" class="form-check-input" name="eliminar[]" id="eliminar{{ $file->id }}" value="{{ $file->id }}"
                                                 @checked(in_array($file->id, old('eliminar', [])))>
                                             <span class="small">Eliminar</span>
@@ -142,6 +142,6 @@
                 </div>
             </div>
         </form>
-    
+
     </div>
 @endsection

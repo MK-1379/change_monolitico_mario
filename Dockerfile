@@ -12,7 +12,6 @@ FROM php:8.3-apache
 RUN apt-get update && apt-get install -y unzip git
 RUN docker-php-ext-install pdo_mysql
 
-# Límites de subida: por defecto PHP solo deja 2 MB por archivo y 8 MB por formulario
 RUN printf "upload_max_filesize=5M\npost_max_size=30M\n" > /usr/local/etc/php/conf.d/uploads.ini
 
 RUN a2enmod rewrite
@@ -27,7 +26,9 @@ COPY --from=assets /app/public/build ./public/build
 
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
-# public/peticiones: carpeta donde Apache (www-data) guarda las fotos subidas
-RUN mkdir -p public/peticiones && chown -R www-data:www-data storage bootstrap/cache public/peticiones
+RUN chown -R www-data:www-data storage bootstrap/cache
+
+# Enlace public/storage -> storage/app/public para servir las fotos subidas
+RUN php artisan storage:link
 
 EXPOSE 80

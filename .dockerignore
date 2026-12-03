@@ -9,4 +9,5 @@ public/hot
 database/database.sqlite
 bootstrap/cache/*.php
 storage/logs/*.log
-public/peticiones
+public/storage
+storage/app/public/peticiones
