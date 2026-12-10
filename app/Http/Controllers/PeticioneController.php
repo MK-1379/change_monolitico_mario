@@ -133,7 +133,7 @@ class PeticioneController extends Controller implements HasMiddleware
             $peticion->categoria()->associate($categoria);
             $peticion->user()->associate(Auth::user());
             $peticion->firmantes = 0;
-            $peticion->estado = 'aceptada';
+            $peticion->estado = 'pendiente';
 
             if ($peticion->save() && $this->fileUpload($request, $peticion->id)) {
                 return redirect()->route('peticiones.mine')->with('success', 'Petición creada.');
