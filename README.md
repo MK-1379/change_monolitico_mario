@@ -245,7 +245,7 @@ Los crean los seeders, todos con la contraseña `password`:
 |---|---|---|
 | Mario | `mario@test.com` | Usuario |
 | Ana | `ana@test.com` | Usuario |
-| Admin | `admin@test.com` | Administrador |
+| Carmen | `carmen@gmail.com` | Administrador |
 
 Para probar la autorización: entra como `mario@test.com` y escribe `/admin` en la barra de direcciones (te devuelve a la portada), o intenta editar una petición de Ana (te lo impide la Policy). Como `admin@test.com` puedes hacer las dos cosas.
 
