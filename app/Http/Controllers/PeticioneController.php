@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Categoria;
 use App\Models\File;
 use App\Models\Peticione;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
@@ -173,12 +174,12 @@ class PeticioneController extends Controller implements HasMiddleware
     {
         try {
             $peticion = Peticione::findOrFail($id);
-
-            if ($peticion->user_id != Auth::id()) {
-                return redirect()->route('peticiones.show', $id)->withError('Solo puedes editar tus propias peticiones.');
-            }
+            // PeticionePolicy@update: solo el autor (o un admin)
+            $this->authorize('update', $peticion);
 
             $categorias = Categoria::orderBy('nombre')->get();
+        } catch (AuthorizationException $exception) {
+            return redirect()->route('peticiones.show', $id)->withError('Solo puedes editar tus propias peticiones.');
         } catch (\Exception $exception) {
             return back()->withError($exception->getMessage());
         }
@@ -207,10 +208,7 @@ class PeticioneController extends Controller implements HasMiddleware
 
         try {
             $peticion = Peticione::findOrFail($id);
-
-            if ($peticion->user_id != Auth::id()) {
-                return redirect()->route('peticiones.show', $id)->withError('Solo puedes editar tus propias peticiones.');
-            }
+            $this->authorize('update', $peticion);
 
             $aBorrar = $peticion->files()->whereIn('id', $request->input('eliminar', []))->get();
             $nuevas = count($request->file('files', []));
@@ -232,6 +230,8 @@ class PeticioneController extends Controller implements HasMiddleware
             if ($nuevas > 0) {
                 $this->fileUpload($request, $peticion->id);
             }
+        } catch (AuthorizationException $exception) {
+            return redirect()->route('peticiones.show', $id)->withError('Solo puedes editar tus propias peticiones.');
         } catch (\Exception $exception) {
             return back()->withError($exception->getMessage())->withInput();
         }
@@ -243,10 +243,8 @@ class PeticioneController extends Controller implements HasMiddleware
     {
         try {
             $peticion = Peticione::findOrFail($id);
-
-            if ($peticion->user_id != Auth::id()) {
-                return redirect()->route('peticiones.show', $id)->withError('Solo puedes eliminar tus propias peticiones.');
-            }
+            // PeticionePolicy@delete: solo el autor (o un admin)
+            $this->authorize('delete', $peticion);
 
             if ($peticion->firmas()->exists()) {
                 return back()->withError('No se puede eliminar una petición que ya tiene firmas.');
@@ -256,6 +254,8 @@ class PeticioneController extends Controller implements HasMiddleware
                 $this->borrarArchivo($file);
             }
             $peticion->delete();
+        } catch (AuthorizationException $exception) {
+            return redirect()->route('peticiones.show', $id)->withError('Solo puedes eliminar tus propias peticiones.');
         } catch (\Exception $exception) {
             return back()->withError($exception->getMessage());
         }

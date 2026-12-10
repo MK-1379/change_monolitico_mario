@@ -45,6 +45,9 @@
                         <li class="nav-item"><a class="nav-link" href="{{ route('register') }}">Registrarse</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('login') }}">Entrar</a></li>
                     @endif
+                    @if (Auth::check() && Auth::user()->esAdmin())
+                        <li class="nav-item me-lg-2"><a class="nav-link text-warning" href="{{ route('admin.home') }}"><i class="bi bi-speedometer2"></i> Panel admin</a></li>
+                    @endif
                     @if (Auth::check())
                         <li class="nav-item"><a class="nav-link" href="{{ route('dashboard') }}"><i class="bi bi-person-circle"></i> {{ Auth::user()->name }}</a></li>
                         <li class="nav-item ms-lg-2">

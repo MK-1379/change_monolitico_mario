@@ -47,6 +47,12 @@ class User extends Authenticatable
         ];
     }
 
+    // role_id: 1 = usuario normal, 2 = administrador
+    public function esAdmin(): bool
+    {
+        return $this->role_id == 2;
+    }
+
     public function peticiones()
     {
         return $this->hasMany(Peticione::class);

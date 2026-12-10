@@ -1,0 +1,49 @@
+/* Estilos del panel de administración (layouts/admin.blade.php) */
+
+/* Menú lateral rojo, con el color de la marca */
+.admin-sidebar {
+    background: linear-gradient(180deg, #e8453c 0%, #b8322b 100%);
+    color: #fff;
+}
+
+@media (min-width: 992px) {
+    .admin-sidebar {
+        width: 250px;
+        flex-shrink: 0;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+    }
+}
+
+.admin-logo {
+    color: #fff;
+    font-weight: 700;
+    background-color: rgba(0, 0, 0, 0.15);
+    border-radius: 0.5rem;
+}
+
+.admin-link {
+    color: rgba(255, 255, 255, 0.85);
+    border-radius: 0.5rem;
+}
+
+.admin-link:hover,
+.admin-link.active {
+    color: #fff;
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Miniaturas de las tablas */
+.admin-miniatura {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+}
+
+/* Fotos en la ficha y en el formulario */
+.admin-foto {
+    width: 160px;
+    height: 110px;
+    object-fit: cover;
+}

@@ -46,9 +46,11 @@
                 <a href="#firmar" class="btn btn-warning btn-lg w-100 my-3 d-lg-none"><i class="bi bi-vector-pen"></i>
                     Firma la petición</a>
 
-                @if (Auth::check() && Auth::id() == $peticion->user_id)
+                {{-- @can pregunta a PeticionePolicy@update: el autor o un admin --}}
+                @can('update', $peticion)
                     <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
-                        <span class="small text-body-secondary me-auto"><i class="bi bi-person-check"></i> Esta petición es tuya</span>
+                        <span class="small text-body-secondary me-auto"><i class="bi bi-person-check"></i>
+                            {{ Auth::id() == $peticion->user_id ? 'Esta petición es tuya' : 'Puedes gestionarla como administrador' }}</span>
                         <a href="{{ route('peticiones.edit', $peticion->id) }}" class="btn btn-outline-light fw-bold">
                             <i class="bi bi-pencil"></i> Editar
                         </a>
@@ -59,7 +61,7 @@
                             <button type="submit" class="btn btn-outline-danger fw-bold"><i class="bi bi-trash"></i> Eliminar</button>
                         </form>
                     </div>
-                @endif
+                @endcan
                 <div class="card my-4">
                     <div class="card-body">
                         <div class="row align-items-center g-3">
