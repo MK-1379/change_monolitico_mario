@@ -28,7 +28,6 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        // Cada rol va a un sitio distinto después del login
         if (Auth::user()->esAdmin()) {
             return redirect()->route('admin.home');
         }

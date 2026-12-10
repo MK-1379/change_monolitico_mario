@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\Storage;
 
 class AdminPeticionesController extends Controller
 {
-    // El acceso ya lo controla el middleware 'admin' en routes/web.php
 
     public function index(Request $request)
     {

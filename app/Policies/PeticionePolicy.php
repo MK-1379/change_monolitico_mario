@@ -35,7 +35,7 @@ class PeticionePolicy
     {
         return $peticione->user_id == $user->id;
     }
-    
+
     public function delete(User $user, Peticione $peticione): bool
     {
         return $peticione->user_id == $user->id;
