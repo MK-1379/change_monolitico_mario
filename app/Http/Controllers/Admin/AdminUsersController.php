@@ -47,23 +47,23 @@ class AdminUsersController extends Controller
         $request->validate([
             'name' => 'required|max:255',
             'email' => 'required|email|max:255|unique:users,email,' . $id,
-            'role_id' => 'required|in:1,2',
+            'role' => 'required|in:1,2',
         ], [
             'required' => 'Este campo es obligatorio.',
             'email.email' => 'El email no tiene un formato válido.',
             'email.unique' => 'Ya hay otro usuario con ese email.',
-            'role_id.in' => 'El rol elegido no existe.',
+            'role.in' => 'El rol elegido no existe.',
         ]);
 
         try {
             $user = User::findOrFail($id);
 
-            if ($user->id == Auth::id() && $request->input('role_id') != 2) {
+            if ($user->id == Auth::id() && $request->input('role') != 2) {
                 return back()->withError('No puedes quitarte a ti mismo el rol de administrador.')->withInput();
             }
 
             $user->fill($request->only(['name', 'email']));
-            $user->role_id = $request->input('role_id');
+            $user->role = $request->input('role');
             $user->save();
         } catch (\Exception $exception) {
             return back()->withError($exception->getMessage())->withInput();

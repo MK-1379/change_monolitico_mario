@@ -30,12 +30,12 @@
             </div>
 
             <div>
-                <label for="role_id" class="form-label">Rol</label>
-                <select class="form-select @error('role_id') is-invalid @enderror" id="role_id" name="role_id" required>
-                    <option value="1" @selected(old('role_id', $user->role_id) == 1)>Usuario</option>
-                    <option value="2" @selected(old('role_id', $user->role_id) == 2)>Administrador</option>
+                <label for="role" class="form-label">Rol</label>
+                <select class="form-select @error('role') is-invalid @enderror" id="role" name="role" required>
+                    <option value="1" @selected(old('role', $user->role) == 1)>Usuario</option>
+                    <option value="2" @selected(old('role', $user->role) == 2)>Administrador</option>
                 </select>
-                @error('role_id')
+                @error('role')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>

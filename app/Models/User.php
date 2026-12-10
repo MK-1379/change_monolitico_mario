@@ -49,7 +49,7 @@ class User extends Authenticatable
 
     public function esAdmin(): bool
     {
-        return $this->role_id == 2;
+        return $this->role == 2;
     }
 
     public function peticiones()

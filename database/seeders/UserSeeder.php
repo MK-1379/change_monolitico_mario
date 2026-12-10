@@ -26,7 +26,7 @@ class UserSeeder extends Seeder
             );
         }
 
-        // Usuario administrador. role_id no está en $fillable (para que nadie pueda hacerse
+        // Usuario administrador. role no está en $fillable (para que nadie pueda hacerse
         // admin desde un formulario), así que se asigna aparte y se guarda.
         $admin = User::firstOrCreate(
             ['email' => 'admin@test.com'],
@@ -36,7 +36,7 @@ class UserSeeder extends Seeder
                 'email_verified_at' => now(),
             ]
         );
-        $admin->role_id = 2;
+        $admin->role = 2;
         $admin->save();
     }
 }
