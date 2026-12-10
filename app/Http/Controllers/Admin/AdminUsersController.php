@@ -12,7 +12,6 @@ class AdminUsersController extends Controller
     public function index(Request $request)
     {
         try {
-            // peticiones_count = peticiones creadas; firmas_count = peticiones firmadas
             $users = User::withCount(['peticiones', 'firmas'])->orderBy('name')->paginate(10);
         } catch (\Exception $exception) {
             return back()->withError($exception->getMessage());
@@ -59,13 +58,11 @@ class AdminUsersController extends Controller
         try {
             $user = User::findOrFail($id);
 
-            // Un admin no puede quitarse el rol a sí mismo: se quedaría fuera del panel
             if ($user->id == Auth::id() && $request->input('role_id') != 2) {
                 return back()->withError('No puedes quitarte a ti mismo el rol de administrador.')->withInput();
             }
 
             $user->fill($request->only(['name', 'email']));
-            // role_id no está en $fillable a propósito: se asigna a mano, solo desde aquí
             $user->role_id = $request->input('role_id');
             $user->save();
         } catch (\Exception $exception) {
@@ -84,12 +81,10 @@ class AdminUsersController extends Controller
                 return back()->withError('No puedes eliminar tu propio usuario.');
             }
 
-            // Si ha firmado peticiones no se puede borrar (sus firmas están en peticione_user)
             if ($user->firmas()->exists()) {
                 return back()->withError('No se puede eliminar a ' . $user->name . ' porque ha firmado peticiones.');
             }
 
-            // Si ha creado peticiones, al borrarlo se quedarían sin autor
             if ($user->peticiones()->exists()) {
                 return back()->withError('No se puede eliminar a ' . $user->name . ' porque ha creado peticiones.');
             }

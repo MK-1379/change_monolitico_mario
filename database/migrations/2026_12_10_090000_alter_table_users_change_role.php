@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    // Añade el rol a los usuarios: 1 = usuario normal, 2 = administrador
+
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {

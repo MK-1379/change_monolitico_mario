@@ -33,13 +33,6 @@ Route::controller(\App\Http\Controllers\PeticioneController::class)->group(funct
     Route::get('peticiones/edit/{id}', 'edit')->name('peticiones.edit');
 });
 
-/*
-|--------------------------------------------------------------------------
-| Panel de administración
-|--------------------------------------------------------------------------
-| Todas estas rutas pasan por el middleware 'admin' (app/Http/Middleware/Admin.php):
-| si el usuario no ha iniciado sesión o no es administrador, se le manda a la portada.
-*/
 Route::middleware('admin')->controller(\App\Http\Controllers\Admin\AdminPeticionesController::class)->group(function () {
     Route::get('admin', 'index')->name('admin.home');
     Route::get('admin/peticiones/index', 'index')->name('adminpeticiones.index');

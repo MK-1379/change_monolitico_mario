@@ -1,6 +1,5 @@
 @extends('layouts.admin')
 
-{{-- La misma vista sirve para crear ($peticion es null) y para editar --}}
 @section('title', $peticion ? 'Editar petición' : 'Nueva petición')
 
 @section('content')
@@ -44,7 +43,6 @@
             <div class="row g-3 mb-3">
                 <div class="col-md-6">
                     <label for="categoria_id" class="form-label">Categoría</label>
-                    {{-- Al editar, queda seleccionada la categoría que ya tiene la petición --}}
                     <select class="form-select @error('categoria_id') is-invalid @enderror" id="categoria_id" name="categoria_id" required>
                         <option value="" disabled @selected(!old('categoria_id', $peticion?->categoria_id))>Elige una categoría</option>
                         @foreach ($categorias as $categoria)

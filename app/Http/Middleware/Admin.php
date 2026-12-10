@@ -10,9 +10,6 @@ use Symfony\Component\HttpFoundation\Response;
 class Admin
 {
     /**
-     * Deja pasar solo a los usuarios con rol de administrador (role_id = 2).
-     * El resto vuelve a la portada.
-     *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
     public function handle(Request $request, Closure $next): Response

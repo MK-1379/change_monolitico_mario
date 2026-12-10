@@ -1,6 +1,5 @@
 @extends('layouts.admin')
 
-{{-- Crear usuarios desde el panel es opcional en el enunciado; esta vista solo se usa para editar --}}
 @section('title', 'Editar usuario')
 
 @section('content')

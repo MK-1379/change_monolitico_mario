@@ -17,7 +17,6 @@ class AdminPeticionesController extends Controller
     public function index(Request $request)
     {
         try {
-            // El admin ve TODAS las peticiones, aceptadas y pendientes
             $peticiones = Peticione::with(['user', 'categoria', 'files'])
                 ->orderBy('created_at', 'desc')
                 ->paginate(10);
@@ -41,7 +40,6 @@ class AdminPeticionesController extends Controller
 
     public function create(Request $request)
     {
-        // La misma vista sirve para crear y editar: al crear no hay $peticion
         $peticion = null;
         $categorias = Categoria::orderBy('nombre')->get();
 
@@ -72,7 +70,6 @@ class AdminPeticionesController extends Controller
     {
         try {
             $peticion = Peticione::with('files')->findOrFail($id);
-            // Las categorías hacen falta para el <select>, que marcará la que tiene la petición
             $categorias = Categoria::orderBy('nombre')->get();
         } catch (\Exception $exception) {
             return redirect()->route('adminpeticiones.index')->withError('La petición no existe.');
@@ -87,8 +84,6 @@ class AdminPeticionesController extends Controller
 
         try {
             $peticion = Peticione::findOrFail($id);
-
-            // Fotos marcadas para borrar y fotos nuevas: siempre debe quedar al menos una
             $aBorrar = $peticion->files()->whereIn('id', $request->input('eliminar', []))->get();
             $nuevas = count($request->file('files', []));
 
@@ -117,13 +112,9 @@ class AdminPeticionesController extends Controller
     {
         try {
             $peticion = Peticione::findOrFail($id);
-
-            // Una petición firmada no se borra: daría error de integridad referencial con peticione_user
             if ($peticion->firmas()->exists()) {
                 return back()->withError('No se puede eliminar una petición que ya tiene firmas.');
             }
-
-            // Se borran sus fotos, pero no el usuario que la creó ni su categoría
             foreach ($peticion->files as $file) {
                 $this->borrarArchivo($file);
             }
@@ -148,7 +139,6 @@ class AdminPeticionesController extends Controller
         return back()->with('success', 'La petición ahora está ' . $peticion->estado . '.');
     }
 
-    // Reglas de validación: al crear las fotos son obligatorias, al editar no
     private function reglas(bool $creando): array
     {
         return [
@@ -177,7 +167,6 @@ class AdminPeticionesController extends Controller
         ];
     }
 
-    // Igual que en PeticioneController: guarda las fotos con Storage en storage/app/public/peticiones
     private function subirArchivos(Request $request, Peticione $peticion): void
     {
         foreach ($request->file('files', []) as $indice => $file) {

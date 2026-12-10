@@ -19,7 +19,6 @@
 
 <body>
     <div class="d-lg-flex min-vh-100">
-        {{-- Menú lateral --}}
         <aside class="admin-sidebar d-flex flex-column p-3">
             <a href="{{ route('admin.home') }}" class="admin-logo text-center text-decoration-none fs-3 py-2 mb-3">change.org</a>
 
@@ -50,7 +49,6 @@
             </div>
         </aside>
 
-        {{-- Contenido de cada página --}}
         <main class="flex-grow-1 p-4 p-lg-5 bg-body-tertiary">
             @if (session('error'))
                 <div class="alert alert-danger alert-dismissible fade show" role="alert">

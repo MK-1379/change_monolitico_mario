@@ -11,7 +11,6 @@ class AdminCategoriasController extends Controller
     public function index(Request $request)
     {
         try {
-            // withCount añade el campo peticiones_count sin cargar todas las peticiones
             $categorias = Categoria::withCount('peticiones')->orderBy('nombre')->paginate(10);
         } catch (\Exception $exception) {
             return back()->withError($exception->getMessage());
@@ -67,7 +66,6 @@ class AdminCategoriasController extends Controller
 
     public function update(Request $request, $id)
     {
-        // En unique, el tercer parámetro ($id) hace que no cuente la propia categoría
         $request->validate([
             'nombre' => 'required|max:255|unique:categorias,nombre,' . $id,
         ], $this->mensajes());
@@ -87,7 +85,6 @@ class AdminCategoriasController extends Controller
         try {
             $categoria = Categoria::findOrFail($id);
 
-            // No se puede borrar una categoría que tenga peticiones: se quedarían sin categoría
             if ($categoria->peticiones()->exists()) {
                 return back()->withError('No se puede eliminar la categoría "' . $categoria->nombre . '" porque tiene peticiones.');
             }
