@@ -49,7 +49,6 @@
                                 <div class="d-flex justify-content-end gap-1">
                                     <a href="{{ route('adminpeticiones.show', $peticion->id) }}" class="btn btn-sm btn-outline-light" title="Ver"><i class="bi bi-eye"></i></a>
                                     <a href="{{ route('adminpeticiones.edit', $peticion->id) }}" class="btn btn-sm btn-outline-primary" title="Editar"><i class="bi bi-pencil"></i></a>
-                                    {{-- Cambia entre aceptada y pendiente --}}
                                     <form action="{{ route('adminpeticiones.estado', $peticion->id) }}" method="POST">
                                         @csrf
                                         @method('PUT')
