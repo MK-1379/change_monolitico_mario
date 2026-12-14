@@ -15,8 +15,8 @@ Se puede arrancar en local (por ejemplo, con XAMPP) o desplegar con **Docker** y
 - **Peticiones por categoría**: filtro por tema desde la portada, el listado o cada tarjeta.
 - **Detalle de una petición** con sus fotos (carrusel si tiene varias) y una etiqueta con su estado (*Aceptada* o *Pendiente*).
 - **Registro, inicio y cierre de sesión** con Laravel Breeze, adaptados al diseño de la app.
-- **Crear una petición** con una o varias fotos (máximo 5 MB cada una).
-- **Editar una petición**: cambiar sus datos, quitar fotos o añadir otras (siempre debe quedar al menos una).
+- **Crear una petición** con una o varias fotos (máximo 5 MB cada una), con **previsualización** de las fotos antes de enviarla. Se crea como *pendiente* y no aparece en el listado público hasta que un administrador la acepta.
+- **Editar una petición**: cambiar sus datos, quitar fotos o añadir otras, que también se previsualizan (siempre debe quedar al menos una).
 - **Borrar una petición** y sus fotos, si no tiene firmas.
 - **Firmar** una petición (una sola vez por usuario).
 - **Mis peticiones** (todas las del usuario, en cualquier estado) y **Mis firmas**.
@@ -27,7 +27,7 @@ Se puede arrancar en local (por ejemplo, con XAMPP) o desplegar con **Docker** y
 
 Solo pueden entrar los usuarios con rol de administrador. Al iniciar sesión, un administrador va directamente al panel.
 
-- **Peticiones**: listado de todas (aceptadas y pendientes), ver, crear, editar (incluidas las fotos, la categoría y el estado), borrar y cambiar entre *aceptada* y *pendiente* con un botón.
+- **Peticiones**: listado de todas (aceptadas y pendientes), ver, crear, editar (incluidas las fotos, la categoría y el estado), borrar y cambiar entre *aceptada* y *pendiente* con un botón. Así se aceptan las peticiones nuevas de los usuarios.
 - **Categorías**: listado con el número de peticiones de cada una, ver, crear, editar y borrar.
 - **Usuarios**: listado con sus peticiones creadas y firmadas, ver, editar (nombre, email y rol) y borrar.
 
@@ -76,6 +76,30 @@ La app comprueba los permisos en varias capas. Ocultar un botón no basta: cualq
 4. **Reglas de negocio**: no se puede firmar dos veces la misma petición ni borrar una petición con firmas.
 
 El rol se comprueba siempre con el método `esAdmin()` del modelo `User`, así que si cambia el criterio solo hay que tocarlo en un sitio.
+
+## Estructura del código
+
+Archivos principales, además de los que genera Laravel y Breeze:
+
+| Ruta | Contenido |
+|---|---|
+| `routes/web.php` | Rutas públicas, de Breeze y del panel (`/admin`, con el middleware `admin`) |
+| `app/Http/Controllers/PeticioneController.php` | Parte pública de las peticiones: listados, detalle, crear, editar, borrar y firmar |
+| `app/Http/Controllers/CategoriaController.php` | Peticiones de una categoría |
+| `app/Http/Controllers/PagesController.php` | Portada |
+| `app/Http/Controllers/Admin/` | `AdminPeticionesController`, `AdminCategoriasController` y `AdminUsersController` |
+| `app/Http/Middleware/Admin.php` | Deja entrar en el panel solo a los administradores |
+| `app/Policies/PeticionePolicy.php` | Quién puede editar y borrar cada petición |
+| `app/Models/` | `User`, `Peticione`, `Categoria` y `File`, con sus relaciones |
+| `database/migrations/` | Tablas de la aplicación y la migración que añade `role` a `users` |
+| `database/seeders/` | `UserSeeder`, `CategoriaSeeder` y `PeticioneSeeder` (datos de prueba sin Faker) |
+| `resources/views/layouts/` | `public.blade.php` (web) y `admin.blade.php` (panel, con menú lateral) |
+| `resources/views/pages/` y `resources/views/peticiones/` | Portada y vistas públicas de las peticiones (`index`, `show`, `create`, `edit`) |
+| `resources/views/admin/` | Vistas del panel: `peticiones` y `categorias` (`index`, `show`, `create`, `edit`) y `users` (`index`, `show`, `edit`) |
+| `public/css/` | `styles.css` (diseño de DIW) y `admin.css` (panel) |
+| `public/js/preview-fotos.js` | Previsualiza las fotos elegidas en los formularios de crear y editar |
+
+Los formularios de crear y de editar están en **vistas separadas**: cada una tiene su acción (`store` o `update`, con `@method('PUT')`), sus valores iniciales y sus reglas para las fotos (obligatorias al crear, opcionales al editar).
 
 ## Instalación
 
@@ -247,7 +271,7 @@ Los crean los seeders, todos con la contraseña `password`:
 | Ana | `ana@test.com` | Usuario |
 | Carmen | `carmen@gmail.com` | Administrador |
 
-Para probar la autorización: entra como `mario@test.com` y escribe `/admin` en la barra de direcciones (te devuelve a la portada), o intenta editar una petición de Ana (te lo impide la Policy). Como `admin@test.com` puedes hacer las dos cosas.
+Para probar la autorización: entra como `mario@test.com` y escribe `/admin` en la barra de direcciones (te devuelve a la portada), o intenta editar una petición de Ana (te lo impide la Policy). Como `carmen@gmail.com` puedes hacer las dos cosas.
 
 ## Comandos útiles de Docker
 
