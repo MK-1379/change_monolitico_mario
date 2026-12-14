@@ -47,7 +47,23 @@ class AdminPeticionesController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate($this->reglas(true), $this->mensajes());
+        $request->validate([
+            'titulo' => 'required|max:255',
+            'descripcion' => 'required',
+            'destinatario' => 'required',
+            'categoria_id' => 'required|exists:categorias,id',
+            'estado' => 'required|in:aceptada,pendiente',
+            'files' => 'required|array',
+            'files.*' => 'image|max:5120',
+        ], [
+            'required' => 'Este campo es obligatorio.',
+            'titulo.max' => 'El título no puede tener más de 255 caracteres.',
+            'categoria_id.exists' => 'La categoría elegida no existe.',
+            'estado.in' => 'El estado tiene que ser aceptada o pendiente.',
+            'files.required' => 'Tienes que subir al menos una imagen.',
+            'files.*.image' => 'Todos los archivos tienen que ser imágenes.',
+            'files.*.max' => 'Cada imagen puede ocupar como máximo 5 MB.',
+        ]);
 
         try {
             $peticion = new Peticione($request->only(['titulo', 'descripcion', 'destinatario']));
@@ -79,7 +95,25 @@ class AdminPeticionesController extends Controller
 
     public function update(Request $request, $id)
     {
-        $request->validate($this->reglas(false), $this->mensajes());
+        $request->validate([
+            'titulo' => 'required|max:255',
+            'descripcion' => 'required',
+            'destinatario' => 'required',
+            'categoria_id' => 'required|exists:categorias,id',
+            'estado' => 'required|in:aceptada,pendiente',
+            'files' => 'nullable|array',
+            'files.*' => 'image|max:5120',
+            'eliminar' => 'nullable|array',
+            'eliminar.*' => 'integer',
+        ], [
+            'required' => 'Este campo es obligatorio.',
+            'titulo.max' => 'El título no puede tener más de 255 caracteres.',
+            'categoria_id.exists' => 'La categoría elegida no existe.',
+            'estado.in' => 'El estado tiene que ser aceptada o pendiente.',
+            'files.required' => 'Tienes que subir al menos una imagen.',
+            'files.*.image' => 'Todos los archivos tienen que ser imágenes.',
+            'files.*.max' => 'Cada imagen puede ocupar como máximo 5 MB.',
+        ]);
 
         try {
             $peticion = Peticione::findOrFail($id);
@@ -136,34 +170,6 @@ class AdminPeticionesController extends Controller
         }
 
         return back()->with('success', 'La petición ahora está ' . $peticion->estado . '.');
-    }
-
-    private function reglas(bool $creando): array
-    {
-        return [
-            'titulo' => 'required|max:255',
-            'descripcion' => 'required',
-            'destinatario' => 'required',
-            'categoria_id' => 'required|exists:categorias,id',
-            'estado' => 'required|in:aceptada,pendiente',
-            'files' => ($creando ? 'required' : 'nullable') . '|array',
-            'files.*' => 'image|max:5120',
-            'eliminar' => 'nullable|array',
-            'eliminar.*' => 'integer',
-        ];
-    }
-
-    private function mensajes(): array
-    {
-        return [
-            'required' => 'Este campo es obligatorio.',
-            'titulo.max' => 'El título no puede tener más de 255 caracteres.',
-            'categoria_id.exists' => 'La categoría elegida no existe.',
-            'estado.in' => 'El estado tiene que ser aceptada o pendiente.',
-            'files.required' => 'Tienes que subir al menos una imagen.',
-            'files.*.image' => 'Todos los archivos tienen que ser imágenes.',
-            'files.*.max' => 'Cada imagen puede ocupar como máximo 5 MB.',
-        ];
     }
 
     private function subirArchivos(Request $request, Peticione $peticion): void
