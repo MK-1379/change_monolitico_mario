@@ -114,20 +114,20 @@ class PeticioneController extends Controller implements HasMiddleware
             'titulo' => 'required|max:255',
             'descripcion' => 'required',
             'destinatario' => 'required',
-            'category' => 'required|exists:categorias,id',
+            'categoria' => 'required|exists:categorias,id',
             'files' => 'required|array|min:1',
             'files.*' => 'image|max:5120',
         ], [
             'required' => 'Este campo es obligatorio.',
             'titulo.max' => 'El título no puede tener más de 255 caracteres.',
-            'category.exists' => 'La categoría elegida no existe.',
+            'categoria.exists' => 'La categoría elegida no existe.',
             'files.required' => 'Tienes que subir al menos una imagen.',
             'files.*.image' => 'Todos los archivos tienen que ser imágenes.',
             'files.*.max' => 'Cada imagen puede ocupar como máximo 5 MB.',
         ]);
 
         try {
-            $categoria = Categoria::findOrFail($request->input('category'));
+            $categoria = Categoria::findOrFail($request->input('categoria'));
 
             $peticion = new Peticione($request->only(['titulo', 'descripcion', 'destinatario']));
             $peticion->categoria()->associate($categoria);
@@ -193,7 +193,7 @@ class PeticioneController extends Controller implements HasMiddleware
             'titulo' => 'required|max:255',
             'descripcion' => 'required',
             'destinatario' => 'required',
-            'category' => 'required|exists:categorias,id',
+            'categoria' => 'required|exists:categorias,id',
             'files' => 'nullable|array',
             'files.*' => 'image|max:5120',
             'eliminar' => 'nullable|array',
@@ -201,7 +201,7 @@ class PeticioneController extends Controller implements HasMiddleware
         ], [
             'required' => 'Este campo es obligatorio.',
             'titulo.max' => 'El título no puede tener más de 255 caracteres.',
-            'category.exists' => 'La categoría elegida no existe.',
+            'categoria.exists' => 'La categoría elegida no existe.',
             'files.*.image' => 'Todos los archivos tienen que ser imágenes.',
             'files.*.max' => 'Cada imagen puede ocupar como máximo 5 MB.',
         ]);
@@ -217,7 +217,7 @@ class PeticioneController extends Controller implements HasMiddleware
                 return back()->withError('La petición tiene que tener al menos una imagen.')->withInput();
             }
 
-            $categoria = Categoria::findOrFail($request->input('category'));
+            $categoria = Categoria::findOrFail($request->input('categoria'));
 
             $peticion->fill($request->only(['titulo', 'descripcion', 'destinatario']));
             $peticion->categoria()->associate($categoria);

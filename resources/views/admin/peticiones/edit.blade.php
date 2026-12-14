@@ -78,8 +78,10 @@
             <div class="mb-3">
                 <label for="files" class="form-label">Añadir imágenes</label>
                 <input type="file" class="form-control @error('files') is-invalid @enderror @error('files.*') is-invalid @enderror"
-                       id="files" name="files[]" accept="image/*" multiple>
+                       id="files" name="files[]" accept="image/*" multiple
+                       data-preview="previewImagenes" data-texto="imagen(es) nueva(s)">
                 <div class="form-text">Puedes elegir varias. Máximo 5 MB cada una.</div>
+                <div id="previewImagenes" class="d-flex flex-wrap gap-3 mt-3"></div>
                 @error('files')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror

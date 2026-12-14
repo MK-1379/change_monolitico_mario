@@ -35,9 +35,11 @@
                                     <i class="bi bi-upload"></i> Usar mis fotos
                                 </label>
                                 <input type="file" class="visually-hidden" id="imagen" name="files[]" accept="image/*" multiple
-                                    onchange="document.getElementById('nombreImagen').textContent = this.files.length ? this.files.length + ' imagen(es) seleccionada(s)' : ''">
+                                    data-preview="previewImagenes" data-contador="nombreImagen" data-texto="imagen(es) seleccionada(s)">
                                 <span id="nombreImagen" class="small text-body-secondary align-self-center"></span>
                             </div>
+                            {{-- Aquí preview-fotos.js pinta las fotos elegidas antes de enviar --}}
+                            <div id="previewImagenes" class="d-flex flex-wrap gap-3 mb-4"></div>
                             @error('files')
                                 <div class="alert alert-danger py-2"><i class="bi bi-exclamation-triangle-fill"></i> {{ $message }}</div>
                             @enderror
@@ -88,15 +90,15 @@
                                 <legend class="h2 fw-bold mb-3">¿Sobre qué tema trata?</legend>
                                 <div class="d-flex flex-wrap gap-2">
                                     @foreach ($categorias as $categoria)
-                                        <input type="radio" class="btn-check" name="category" id="categoria{{ $categoria->id }}"
-                                            value="{{ $categoria->id }}" @checked(old('category') == $categoria->id) required>
+                                        <input type="radio" class="btn-check" name="categoria" id="categoria{{ $categoria->id }}"
+                                            value="{{ $categoria->id }}" @checked(old('categoria') == $categoria->id) required>
                                         <label class="btn btn-outline-primary btn-sm" for="categoria{{ $categoria->id }}">{{ $categoria->nombre }}</label>
                                     @endforeach
                                 </div>
                                 @if ($categorias->isEmpty())
                                     <p class="text-body-secondary">Todavía no hay categorías.</p>
                                 @endif
-                                @error('category')
+                                @error('categoria')
                                     <div class="alert alert-danger py-2 mt-2"><i class="bi bi-exclamation-triangle-fill"></i> {{ $message }}</div>
                                 @enderror
                             </fieldset>
