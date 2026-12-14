@@ -39,10 +39,9 @@ class AdminPeticionesController extends Controller
 
     public function create(Request $request)
     {
-        $peticion = null;
         $categorias = Categoria::orderBy('nombre')->get();
 
-        return view('admin.peticiones.edit-add', compact('peticion', 'categorias'));
+        return view('admin.peticiones.create', compact('categorias'));
     }
 
     public function store(Request $request)
@@ -90,7 +89,7 @@ class AdminPeticionesController extends Controller
             return redirect()->route('adminpeticiones.index')->withError('La petición no existe.');
         }
 
-        return view('admin.peticiones.edit-add', compact('peticion', 'categorias'));
+        return view('admin.peticiones.edit', compact('peticion', 'categorias'));
     }
 
     public function update(Request $request, $id)

@@ -33,9 +33,7 @@ class AdminCategoriasController extends Controller
 
     public function create(Request $request)
     {
-        $categoria = null;
-
-        return view('admin.categorias.edit-add', compact('categoria'));
+        return view('admin.categorias.create');
     }
 
     public function store(Request $request)
@@ -61,7 +59,7 @@ class AdminCategoriasController extends Controller
             return redirect()->route('admincategorias.index')->withError('La categoría no existe.');
         }
 
-        return view('admin.categorias.edit-add', compact('categoria'));
+        return view('admin.categorias.edit', compact('categoria'));
     }
 
     public function update(Request $request, $id)

@@ -39,7 +39,7 @@ class AdminUsersController extends Controller
             return redirect()->route('adminusers.index')->withError('El usuario no existe.');
         }
 
-        return view('admin.users.edit-add', compact('user'));
+        return view('admin.users.edit', compact('user'));
     }
 
     public function update(Request $request, $id)
