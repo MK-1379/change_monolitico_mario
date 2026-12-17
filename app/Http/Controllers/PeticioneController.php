@@ -174,7 +174,6 @@ class PeticioneController extends Controller implements HasMiddleware
     {
         try {
             $peticion = Peticione::findOrFail($id);
-            // PeticionePolicy@update: solo el autor (o un admin)
             $this->authorize('update', $peticion);
 
             $categorias = Categoria::orderBy('nombre')->get();
@@ -243,7 +242,6 @@ class PeticioneController extends Controller implements HasMiddleware
     {
         try {
             $peticion = Peticione::findOrFail($id);
-            // PeticionePolicy@delete: solo el autor (o un admin)
             $this->authorize('delete', $peticion);
 
             if ($peticion->firmas()->exists()) {
